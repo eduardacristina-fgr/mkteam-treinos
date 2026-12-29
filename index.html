@@ -322,8 +322,8 @@ function cor(p){if(p===undefined)return'#a7b0ba';if(p<-0.05)return'#d9606b';if(p
 function figura(gr,sel){const lado=(P,x,t)=>{const h=Object.entries(P).map(([g,d])=>`<path data-g="${g}" class="${g===sel?'on':''}" fill="${cor(gr[g]?.p)}" d="${d}"/>`).join('');
   return`<g transform="translate(${x},0)"><g class="sil"><ellipse cx="100" cy="28" rx="16" ry="20"/><rect x="91" y="42" width="18" height="22"/><path d="${SIL}"/><path d="${SIL}" transform="matrix(-1 0 0 1 200 0)"/></g>${h}<g transform="matrix(-1 0 0 1 200 0)">${h}</g><text x="100" y="402" text-anchor="middle">${t}</text></g>`};
   return`<svg class="fig" viewBox="20 0 320 410" role="img" aria-label="Boneco de frente e de costas, colorido pela evolução de carga">${lado(FR,0,'Frente')}${lado(BK,160,'Costas')}</svg>`}
-const FX=p=>p===undefined?'#7d7672':p<-0.05?'#5f7bb0':p<=0.05?'#c79c8b':p<8?'#c4705a':p<20?'#b8442f':'#a3180f';
-const NEU={Outros:'#7d7672',Canela:'#7d7672'};
+const FX=p=>p===undefined?'#c98a72':p<-0.05?'#c9a25f':p<=0.05?'#c4765e':p<8?'#bd5942':p<20?'#b03a28':'#9e1c10';
+const NEU={Outros:'#c08069',Canela:'#c08069'};
 const cores3=h=>{const gr=grupos(h),o={...NEU};G.forEach(g=>o[g]=FX(gr[g]?.p));return o};
 const sexo=a=>a?.sexo==='f'?'f':'m';
 let C3=null,lib3=null,vez3=0;
@@ -346,7 +346,7 @@ const cx3=(modo)=>`<div class="c3 ${modo}" id="c3" data-modo="${modo}"><p class=
 const marcaG=()=>document.querySelectorAll('.tabs [data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===S.g));
 function detalhe(h){const x=grupos(h)[S.g];return`<h3 style="margin-top:0">${S.g}</h3>${x?`<div class="huge ${cls(x.p)}">${pc(x.p)}</div><p class="mut">desde o primeiro treino</p>${x.ex.map(e=>{const a=e.pts[0],b=e.pts.at(-1),M=Math.max(...e.pts.map(p=>p.v)),pts=e.pts.slice(-14);return`<div class="ex"><div><b>${esc(e.nome)}</b><span class="${cls(b.v-a.v)}">${e.pts.length>1?pc((b.v/a.v-1)*100):'primeiro registro'}</span></div><p class="mut">${serTx(a,e.un)} → ${serTx(b,e.un)}</p><svg viewBox="0 0 140 26" style="width:100%;height:30px" preserveAspectRatio="none" aria-hidden="true">${pts.map((p,i)=>`<rect x="${i*10}" width="8" y="${26-p.v/M*26}" height="${p.v/M*26}" rx="1.5" fill="var(--blue)" opacity="${i===pts.length-1?1:.35}"/>`).join('')}</svg></div>`}).join('')}`:'<p class="mut">Nenhum exercício registrado para esta parte do corpo.</p>'}`}
 function corpo(h){const gr=grupos(h);if(!S.g||!G.includes(S.g))S.g=Object.entries(gr).sort((a,b)=>b[1].p-a[1].p)[0]?.[0]||'Peito';
-  return`<div class="body"><div>${cx3('musculos')}<div class="lg3"><span>Sem treino</span><i style="background:linear-gradient(90deg,#7d7672 0 12%,#c79c8b 26%,#c4705a 48%,#b8442f 72%,#a3180f)"></i><span>Evoluiu mais</span></div><p class="mut" style="font-size:14px;margin-top:4px">Azul acinzentado: a carga caiu.</p></div><div><div id="det">${detalhe(h)}</div><div class="tabs" style="margin-top:14px">${G.map(g=>`<button data-g="${g}" aria-pressed="${g===S.g}">${g}</button>`).join('')}</div></div></div>`}
+  return`<div class="body"><div>${cx3('musculos')}<div class="lg3"><span>Sem treino</span><i style="background:linear-gradient(90deg,#c98a72 0 12%,#c4765e 26%,#bd5942 48%,#b03a28 72%,#9e1c10)"></i><span>Evoluiu mais</span></div><p class="mut" style="font-size:14px;margin-top:4px">Amarelo ocre: a carga caiu.</p></div><div><div id="det">${detalhe(h)}</div><div class="tabs" style="margin-top:14px">${G.map(g=>`<button data-g="${g}" aria-pressed="${g===S.g}">${g}</button>`).join('')}</div></div></div>`}
 /* avaliações físicas */
 const avals=a=>[...(a.aval||[])].sort((x,y)=>x.data<y.data?-1:x.data>y.data?1:0);
 const CAMPOS=[['peso','Peso','kg',25,300],['altura','Altura','cm',100,230],['gord','Gordura corporal','%',2,65],['cint','Cintura','cm',40,220],['quad','Quadril','cm',50,220],['peito','Peito','cm',50,220],['coxa','Coxa','cm',25,120],['braco','Braço','cm',12,80]];
